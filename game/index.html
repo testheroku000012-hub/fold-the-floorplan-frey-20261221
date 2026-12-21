@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold the Floorplan — an escape room on one sheet of paper</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141126; }
+  #game {
+    position: fixed; inset: 0; margin: auto; display: block; touch-action: none;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+  }
+  /* Read aloud, never shown: the objective line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Fold the Floorplan: an escape room drawn on blueprint paper. Click the brass FOLD tabs or press 1, 2, 3 to fold the plan and bring the key, the code and the crank socket within reach."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
